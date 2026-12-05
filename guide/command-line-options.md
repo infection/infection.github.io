@@ -340,7 +340,7 @@ After Infection completes its job, the `mutation-report.html` file will be gener
 
 Takes precedence over `logger.html` setting inside `infection.json5` file. If you want to always generate HTML report, it's better to configure it inside `infection.json5`, see [here](/guide/usage.html).
 
-> If you want to store HTML report in the cloud (useful for OSS projects), see [Stryker Dashboard](/guide/mutation-badge.html) integration
+To publish the report from CI, see [Stryker Dashboard setup](/guide/mutation-badge.html#Stryker-Dashboard).
 
 ### `--logger-text`
 
