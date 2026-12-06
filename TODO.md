@@ -122,7 +122,7 @@ pushing `public/` to `infection/infection.github.io` with your git credentials).
 - [ ] The old `.deploy_git/` output is not in this repo and should stay out
 - [ ] Consider committing a CI step that regenerates `bin/url-manifest.json`
       never — it is a frozen contract. `npm run manifest` exists only for
-      rebuilding it from `../infection-site/public` if that build changes
+      rebuilding it from `../infection-site/public` if that build changes.
 
 ---
 
