@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="131" height="20" viewBox="0 0 131 20" role="img" aria-label="covered MSI: 87%">
+  <title>covered MSI: 87%</title>
+  <clipPath id="r6b13f4e3ba93f9.62644550"><rect width="131" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r6b13f4e3ba93f9.62644550)">
+    <rect width="87" height="20" fill="#555"/>
+    <rect x="87" width="44" height="20" fill="#4c1"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="43" y="15" fill="#010101" fill-opacity=".3">covered MSI</text>
+    <text x="43" y="14">covered MSI</text>
+    <text x="109" y="14" fill="#111">87%</text>
+  </g>
+</svg>
