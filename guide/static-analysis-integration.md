@@ -6,7 +6,7 @@ order: 45
 
 # Static Analysis Integration
 
-<span class="version-since">PHPStan integration: available in Infection 0.30.0+</span> <span class="version-since">Mago integration: available in Infection 0.32.7+</span>
+<span class="version-since">PHPStan integration: available in Infection 0.30.0+</span> <span class="version-since">Mago integration: available in Infection 0.32.7+</span> <span class="version-since">Psalm integration: available in Infection 0.XX.0+</span>
 
 Static Analysis Integration helps improve mutation testing effectiveness by catching logical errors that tests might miss, such as:
 
@@ -56,11 +56,11 @@ A mutation testing framework will produce the following mutation, since the test
 
 Such mutant is escaped one because tests don't detect this change. At the same time, this mutated code is valid PHP, but violates the `@return list<T>` type declaration. A static analysis tool can detect that the actual return value is no longer a `list<T>` but a map of `array<int|string, T>`, and kill this mutant — preventing you from having to write an unnecessary test.
 
-Infection supports [`phpstan`](https://phpstan.org/) and [`mago`](https://mago.carthage.software/) as static analysis tools. To enable the integration, install the tool and set `staticAnalysisTool` in your config:
+Infection supports [`phpstan`](https://phpstan.org/), [`mago`](https://mago.carthage.software/) and [`psalm`](https://psalm.dev/) as static analysis tools. To enable the integration, install the tool and set `staticAnalysisTool` in your config:
 
 ```js
 {
-    "staticAnalysisTool": "phpstan" // or "mago"
+    "staticAnalysisTool": "phpstan" // or "mago", "psalm"
 }
 ```
 
@@ -69,6 +69,7 @@ or [pass it via CLI](/guide/command-line-options.html#static-analysis-tool):
 ```shell
 infection --static-analysis-tool=phpstan
 infection --static-analysis-tool=mago
+infection --static-analysis-tool=psalm
 ```
 
 > Note: This is an opt-in feature. Static analysis is only performed on mutants that _escape_ the test suite, ensuring optimal performance.

@@ -546,11 +546,12 @@ This option also reverts optimizations made by `--no-progress` option, read [her
 
 Enable static analysis integration to catch escaped mutants that are not killed by tests.
 
-Supported static analysis tools: `phpstan`, `mago`.
+Supported static analysis tools: `phpstan`, `mago`, `psalm`.
 
 ```shell
 infection --static-analysis-tool=phpstan
 infection --static-analysis-tool=mago
+infection --static-analysis-tool=psalm
 ```
 
 When enabled, Infection will:
@@ -570,6 +571,15 @@ This feature helps improve mutation testing effectiveness by catching logical er
 **Requirements for Mago:**
 - Mago (>= 1.23.0) must be installed at `vendor/bin/mago`
 - Install via Composer: `composer require --dev carthage-software/mago`
+
+**Requirements for Psalm:**
+- Psalm (>= 7.48) must be installed at `vendor/bin/psalm`
+- Install via Composer: `composer require --dev vimeo/psalm`
+- A valid Psalm configuration file should be present in your project
+- The [`tmpDir`](/guide/usage.html) of Infection must be outside of the directories that Psalm analyses, or in `<ignoreFiles>` of the Psalm configuration
+- `--static-analysis-tool-options` must not contain `--report`
+
+If one of the last two is not met, Psalm cannot check the mutants, and none of them is killed by static analysis.
 
 > **Note:** This is an opt-in feature. Static analysis is only performed on mutants that escape the test suite, ensuring optimal performance.
 
