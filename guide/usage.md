@@ -51,6 +51,10 @@ The first time you run Infection for your project, it will ask you several quest
         "configDir": "app",
         "customPath": "devTools/mago"
     },
+    "psalm": {
+        "configDir": "app",
+        "customPath": "devTools/psalm"
+    },
     "mutators": {
         "global-ignore": [
             "FooClass::__construct"
@@ -120,6 +124,9 @@ If you want to override settings locally, create and commit to VCS `infection.js
 * `mago` - optional key
     * `configDir` - custom directory path with `mago.toml` file.
     * `customPath` - custom path to mago executable. This is useful when you run static analysis by external file that is located outside project root. Relative paths are relative to the configuration file.
+* `psalm` - optional key
+    * `configDir` - custom directory path with `psalm.xml`, `psalm.xml.dist` or `psalm.dist.xml` file.
+    * `customPath` - custom path to Psalm executable. This is useful when you run static analysis by external file that is located outside project root. Relative paths are relative to the configuration file.
 * `ignoreMsiWithNoMutations` - optional key, whether to ignore MSI violations with zero mutations
 * `minMsi` - optional key, a value for the Minimum Mutation Score Indicator (MSI) percentage value
 * `minCoveredMsi` - optional key, a value for the Minimum Covered Code Mutation Score Indicator (MSI) percentage value
@@ -130,7 +137,7 @@ If you want to override settings locally, create and commit to VCS `infection.js
 * `testFramework`: optional key, it sets the framework to use for testing. Defaults to `phpunit`. This gets overridden by the `--test-framework` command line argument.
 * `testFrameworkExtraArgs`: optional key, specifies additional arguments to pass to the test framework (e.g. enabling verbose mode). `--test-framework-extra-args` overrides this option.
 * `testFrameworkOptions`: deprecated. Use `testFrameworkExtraArgs` or `--test-framework-extra-args`.
-* `staticAnalysisTool`: optional key, enables static analysis integration to catch escaped mutants. Supports `"phpstan"` and `"mago"`. When enabled, Infection will run the static analysis tool on mutants that escape the test suite to identify additional issues like type violations, dead code, or unreachable paths. This helps improve mutation testing effectiveness by catching errors that tests might miss. Can be overridden by the `--static-analysis-tool` command line argument.
+* `staticAnalysisTool`: optional key, enables static analysis integration to catch escaped mutants. Supports `"phpstan"`, `"mago"` and `"psalm"`. When enabled, Infection will run the static analysis tool on mutants that escape the test suite to identify additional issues like type violations, dead code, or unreachable paths. This helps improve mutation testing effectiveness by catching errors that tests might miss. Can be overridden by the `--static-analysis-tool` command line argument.
 * `staticAnalysisToolOptions` optional key, it specifies additional options to pass to the static analysis tool (e.g. memory limit). `--static-analysis-tool-options` will override this option.
 * `bootstrap`: optional key, use it to specify a file to include as part of the startup to pre-configure the Infection environment. Useful for adding custom autoloaders not included in composer.
 * `initialTestsPhpOptions`: optional key, specify additional php options for the initial test (IE: Enabling X-Debug). `--initial-tests-php-options` will override this option.
